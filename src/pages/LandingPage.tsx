@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Sparkles, Shield, Zap, Search, Star, ChevronDown, Play } from 'lucide-react';
-import Navbar    from '../components/Navbar';
-import Footer    from '../components/Footer';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import EventCard from '../components/EventCard';
-import Modal     from '../components/Modal';
+import Modal from '../components/Modal';
 import { useAuth } from '../context/AuthContext';
 import { mockEvents } from '../data/events';
 import { Event, EventCategory, Participant } from '../types';
 
 const CATEGORIES: { value: EventCategory | 'all'; label: string; emoji: string }[] = [
-  { value: 'all',         label: 'Tous',        emoji: '🌟' },
-  { value: 'conference',  label: 'Conférences',  emoji: '🎤' },
-  { value: 'concert',     label: 'Concerts',     emoji: '🎵' },
-  { value: 'festival',    label: 'Festivals',    emoji: '🎉' },
-  { value: 'workshop',    label: 'Ateliers',     emoji: '🛠️' },
-  { value: 'sport',       label: 'Sport',        emoji: '🏃' },
-  { value: 'networking',  label: 'Networking',   emoji: '🤝' },
+  { value: 'all', label: 'Tous', emoji: '🌟' },
+  { value: 'conference', label: 'Conférences', emoji: '🎤' },
+  { value: 'concert', label: 'Concerts', emoji: '🎵' },
+  { value: 'festival', label: 'Festivals', emoji: '🎉' },
+  { value: 'workshop', label: 'Ateliers', emoji: '🛠️' },
+  { value: 'sport', label: 'Sport', emoji: '🏃' },
+  { value: 'networking', label: 'Networking', emoji: '🤝' },
 ];
 
 const FEATURES = [
@@ -45,16 +45,16 @@ const FEATURES = [
 
 const TESTIMONIALS = [
   { name: 'Aminata Diallo', role: 'Organisatrice Tech Summit', text: 'EventManager a totalement transformé la façon dont je gère mes conférences. Gain de temps immense !', seed: 'Aminata' },
-  { name: 'Ibrahima Fall',  role: 'DJ & Promoteur musical',    text: 'La plateforme est intuitive et mes billets se vendent bien plus vite. Je recommande à 100%.', seed: 'Ibrahima' },
-  { name: 'Fatou Ndiaye',   role: 'Coach & Formatrice',        text: 'Mes ateliers sont toujours complets en quelques heures grâce à EventManager. Incroyable !', seed: 'Fatou' },
+  { name: 'Ibrahima Fall', role: 'DJ & Promoteur musical', text: 'La plateforme est intuitive et mes billets se vendent bien plus vite. Je recommande à 100%.', seed: 'Ibrahima' },
+  { name: 'Fatou Ndiaye', role: 'Coach & Formatrice', text: 'Mes ateliers sont toujours complets en quelques heures grâce à EventManager. Incroyable !', seed: 'Fatou' },
 ];
 const LandingPage: React.FC = () => {
-  const [search,        setSearch]        = useState('');
-  const [activeCat,     setActiveCat]     = useState<EventCategory | 'all'>('all');
+  const [search, setSearch] = useState('');
+  const [activeCat, setActiveCat] = useState<EventCategory | 'all'>('all');
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [registeredIds, setRegisteredIds] = useState<Set<string>>(new Set());
-  const [showToast,     setShowToast]     = useState(false);
-  const [events,        setEvents]        = useState<Event[]>(() => {
+  const [showToast, setShowToast] = useState(false);
+  const [events, setEvents] = useState<Event[]>(() => {
     const saved = localStorage.getItem('em_events');
     return saved ? JSON.parse(saved) : mockEvents;
   });
@@ -85,13 +85,13 @@ const LandingPage: React.FC = () => {
 
     // Créer le participant en "pending"
     const newParticipant: Participant = {
-      id:           Date.now().toString(),
-      name:         user?.name  ?? 'Visiteur',
-      email:        user?.email ?? '',
-      eventId:      selectedEvent.id,
+      id: Date.now().toString(),
+      name: user?.name ?? 'Visiteur',
+      email: user?.email ?? '',
+      eventId: selectedEvent.id,
       registeredAt: new Date().toISOString().split('T')[0],
-      status:       'pending',
-      avatar:       user?.avatarUrl ?? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name}`,
+      status: 'pending',
+      avatar: user?.avatarUrl ?? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.name}`,
     };
 
     // Sauvegarder le participant
@@ -145,7 +145,7 @@ const LandingPage: React.FC = () => {
               <span className="relative inline-block">
                 <span className="text-gradient">expériences</span>
                 <svg className="absolute -bottom-1 left-0 w-full overflow-visible" viewBox="0 0 380 10" fill="none">
-                  <path d="M4 7 Q95 1 190 6 Q285 11 376 4" stroke="#FF6584" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity="0.7"/>
+                  <path d="M4 7 Q95 1 190 6 Q285 11 376 4" stroke="#FF6584" strokeWidth="3.5" strokeLinecap="round" fill="none" opacity="0.7" />
                 </svg>
               </span>
               <br />inoubliables
@@ -169,14 +169,14 @@ const LandingPage: React.FC = () => {
             {/* Social proof row */}
             <div className="animate-fade-up delay-400 flex items-center gap-4 flex-wrap justify-center">
               <div className="flex -space-x-2.5">
-                {['Ana','Bob','Carlos','Diana','Eve'].map(s => (
+                {['Ana', 'Bob', 'Carlos', 'Diana', 'Eve'].map(s => (
                   <img key={s} src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${s}`}
                     className="w-9 h-9 rounded-full border-2 border-white bg-gray-100 shadow-sm" alt="" />
                 ))}
               </div>
               <div className="flex flex-col items-start gap-0.5">
                 <div className="flex gap-0.5">
-                  {[...Array(5)].map((_,i) => <Star key={i} size={13} className="text-amber-400 fill-amber-400"/>)}
+                  {[...Array(5)].map((_, i) => <Star key={i} size={13} className="text-amber-400 fill-amber-400" />)}
                 </div>
                 <p className="text-xs text-gray-500"><strong className="text-gray-800">12 000+</strong> participants satisfaits</p>
               </div>
@@ -192,7 +192,7 @@ const LandingPage: React.FC = () => {
             {/* Stats strip */}
             <div className="animate-fade-up delay-500 w-full max-w-sm mt-2 bg-white rounded-3xl shadow-card border border-gray-100 overflow-hidden">
               <div className="grid grid-cols-3">
-                {[['150+','Événements'],['12K+','Participants'],['6','Villes']].map(([val,lbl], i) => (
+                {[['150+', 'Événements'], ['12K+', 'Participants'], ['6', 'Villes']].map(([val, lbl], i) => (
                   <div key={lbl} className={`py-5 px-4 text-center ${i < 2 ? 'border-r border-gray-100' : ''}`}>
                     <p className="font-display font-black text-2xl text-primary-600 leading-none">{val}</p>
                     <p className="text-2xs text-gray-400 mt-1 font-medium">{lbl}</p>
@@ -269,11 +269,10 @@ const LandingPage: React.FC = () => {
                 <button
                   key={cat.value}
                   onClick={() => setActiveCat(cat.value)}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 ${
-                    activeCat === cat.value
-                      ? 'bg-primary-500 text-white shadow-glow-sm'
-                      : 'bg-white text-gray-600 border border-gray-200 hover:border-primary-300 hover:text-primary-600 shadow-soft'
-                  }`}
+                  className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-semibold transition-all duration-200 ${activeCat === cat.value
+                    ? 'bg-primary-500 text-white shadow-glow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-primary-300 hover:text-primary-600 shadow-soft'
+                    }`}
                 >
                   <span>{cat.emoji}</span> {cat.label}
                 </button>
@@ -331,7 +330,7 @@ const LandingPage: React.FC = () => {
             {TESTIMONIALS.map(({ name, role, text, seed }) => (
               <div key={name} className="card-base p-7 flex flex-col gap-5">
                 <div className="flex gap-0.5">
-                  {[...Array(5)].map((_,i) => <Star key={i} size={14} className="text-amber-400 fill-amber-400"/>)}
+                  {[...Array(5)].map((_, i) => <Star key={i} size={14} className="text-amber-400 fill-amber-400" />)}
                 </div>
                 <p className="text-sm text-gray-600 leading-relaxed flex-1">"{text}"</p>
                 <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
@@ -394,7 +393,7 @@ const LandingPage: React.FC = () => {
             <div>
               <h3 className="font-display font-bold text-xl text-gray-900 mb-1">{selectedEvent.title}</h3>
               <p className="text-sm text-gray-500">
-                {new Date(selectedEvent.date).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' })}
+                {new Date(selectedEvent.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                 {' · '}{selectedEvent.time}
               </p>
               <p className="text-xs text-gray-400 mt-0.5">📍 {selectedEvent.location}</p>
